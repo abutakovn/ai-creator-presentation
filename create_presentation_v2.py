@@ -110,8 +110,12 @@ def roadmap_cards(s, items):
         col_idx = i if i < 3 else 5-i
         x = xs[col_idx]
         y = top_y if row == 0 else bottom_y
-        card(s,x,y,3.8,1.48,t,b,col,n)
-        shape(s,x+.20,y+.18,.14,.14,col,MSO_SHAPE.OVAL)
+        shape(s,x,y,3.8,1.48,C["panel"])
+        shape(s,x,y,.07,1.48,col)
+        shape(s,x+.20,y+.20,.48,.48,col,MSO_SHAPE.OVAL)
+        center(s,n,x+.20,y+.20,.48,.48,12,"101014")
+        txt(s,t,x+.82,y+.18,2.75,.42,15,C["white"],True)
+        txt(s,b,x+.24,y+.72,3.28,.56,12,C["muted"],True)
 
 def dots(s,x,y,colors):
     for i,c in enumerate(colors): shape(s,x+i*.25,y,.12,.12,c)
