@@ -8,10 +8,10 @@ prs = Presentation()
 prs.slide_width, prs.slide_height = Inches(13.333), Inches(7.5)
 
 C = {
-    "bg":"FFFFFF", "panel":"F1F5FB", "panel2":"E4ECF7",
-    "white":"14233D", "muted":"40516B", "cyan":"0878D1",
-    "violet":"7047C8", "pink":"D83E83", "lime":"368A42",
-    "gold":"C17A00", "line":"D5DFEC"
+    "bg":"FFFFFF", "panel":"F4F8FC", "panel2":"EAF5FC",
+    "white":"17243A", "muted":"40516A", "cyan":"269DD5",
+    "violet":"7B62C8", "pink":"EB6AAE", "lime":"39A6A0",
+    "gold":"F2C744", "line":"DCE7F0"
 }
 def rgb(v): return RGBColor.from_string(v)
 def shape(s,x,y,w,h,color,kind=MSO_SHAPE.ROUNDED_RECTANGLE,trans=0):
@@ -44,7 +44,7 @@ def base(kicker=None,title=None,sub=None,accent=None):
     shape(s,.81,.42,.12,.12,C["pink"],MSO_SHAPE.OVAL)
     shape(s,12.35,.48,.38,.025,C["line"],MSO_SHAPE.RECTANGLE)
     if kicker: pill(s,kicker,.68,.66,min(3.0,max(1.35,len(kicker)*.105)),accent)
-    if title: txt(s,title,.68,1.15,11.9,.82,34,C["white"],True)
+    if title: txt(s,title,.68,1.13,11.9,.88,36,C["white"],True)
     if sub: txt(s,sub,.71,2.03,11.65,.62,18,C["muted"],True)
     return s
 def footer(s,n):
@@ -57,7 +57,7 @@ def card(s,x,y,w,h,title,body,accent=None,tag=None):
     yy=y+.23
     if tag:
         pill(s,tag,x+.22,yy,min(.75,max(.48,len(tag)*.09)),accent); yy+=.48
-    txt(s,title,x+.23,yy,w-.43,.48,17,C["white"],True)
+    txt(s,title,x+.23,yy,w-.43,.50,18,C["white"],True)
     txt(s,body,x+.24,yy+.53,w-.46,h-(yy-y)-.60,14,C["muted"],True)
 def center(s,t,x,y,w,h,size,color,bold=True):
     txt(s,t,x,y,w,h,size,color,bold,PP_ALIGN.CENTER,MSO_ANCHOR.MIDDLE)
@@ -71,11 +71,18 @@ txt(s,"AI",.78,1.48,3.0,1.15,82,C["cyan"],True)
 txt(s,"CREATOR",.78,2.55,6.5,1.0,62,C["white"],True)
 txt(s,"ЛАБОРАТОРИЯ СОЗДАТЕЛЕЙ",.84,3.83,6.6,.48,22,C["violet"],True)
 txt(s,"Не просто пользоваться ИИ.\nСоздавать с его помощью собственные проекты.",.86,4.55,6.1,.9,18,C["muted"])
-# abstract neon portal
-shape(s,8.15,1.35,3.65,3.65,C["panel2"])
-shape(s,8.62,1.82,2.7,2.7,C["violet"],trans=25)
-shape(s,9.15,2.35,1.65,1.65,C["cyan"],trans=12)
-center(s,"✦",9.25,2.42,1.45,1.35,58,C["bg"])
+# friendly vector robot illustration
+shape(s,8.15,1.45,3.65,3.65,C["panel2"])
+shape(s,9.02,2.05,1.95,1.55,C["cyan"])
+shape(s,9.20,2.30,.34,.34,"FFFFFF",MSO_SHAPE.OVAL)
+shape(s,10.45,2.30,.34,.34,"FFFFFF",MSO_SHAPE.OVAL)
+shape(s,9.78,1.73,.18,.40,C["pink"])
+shape(s,9.65,1.60,.45,.22,C["gold"],MSO_SHAPE.OVAL)
+shape(s,9.45,3.55,1.10,.78,C["pink"])
+shape(s,8.72,3.63,.65,.20,C["gold"])
+shape(s,10.65,3.63,.65,.20,C["gold"])
+shape(s,9.83,4.28,.28,.40,C["violet"])
+shape(s,9.20,4.62,1.55,.18,C["violet"])
 center(s,"ТВОЯ ИДЕЯ  →  ТВОЙ ПРОЕКТ",7.55,5.35,4.9,.42,17,C["lime"])
 dots(s,9.05,6.05,[C["cyan"],C["violet"],C["pink"],C["lime"]]); footer(s,1)
 
@@ -249,7 +256,7 @@ center(s,"QR",10.95,5.7,.9,.22,10,C["muted"])
 txt(s,"AI CREATOR",.88,6.35,3.4,.35,16,C["white"],True)
 footer(s,18)
 
-out="AI_CREATOR_Презентация_Светлая.pptx"
+out="AI_CREATOR_Презентация_Розово-голубая.pptx"
 prs.save(out)
 print(f"Создан файл: {out}")
 print(f"Слайдов: {len(prs.slides)}")
