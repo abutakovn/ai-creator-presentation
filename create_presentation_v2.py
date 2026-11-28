@@ -61,6 +61,13 @@ def card(s,x,y,w,h,title,body,accent=None,tag=None):
     txt(s,body,x+.24,yy+.53,w-.46,h-(yy-y)-.60,14,C["muted"],True)
 def center(s,t,x,y,w,h,size,color,bold=True):
     txt(s,t,x,y,w,h,size,color,bold,PP_ALIGN.CENTER,MSO_ANCHOR.MIDDLE)
+def visual_card(s,x,y,w,h,title,body,accent,mark):
+    shape(s,x,y,w,h,C["panel"])
+    shape(s,x,y,.075,h,accent)
+    shape(s,x+.22,y+.28,.88,.88,accent,MSO_SHAPE.OVAL)
+    center(s,mark,x+.25,y+.31,.82,.82,13,"FFFFFF")
+    txt(s,title,x+1.28,y+.28,w-1.48,.36,17,C["white"],True)
+    txt(s,body,x+1.28,y+.72,w-1.48,h-.86,13,C["muted"],True)
 def dots(s,x,y,colors):
     for i,c in enumerate(colors): shape(s,x+i*.25,y,.12,.12,c)
 
@@ -88,9 +95,9 @@ dots(s,9.05,6.05,[C["cyan"],C["violet"],C["pink"],C["lime"]]); footer(s,1)
 
 # 2
 s=base("ПРЕДСТАВЬ","А что, если ты сможешь создавать целые миры?","Не только смотреть на чужие проекты — а самому стать автором.")
-card(s,.72,2.72,3.82,2.55,"СВОЯ ИГРА","Мир, персонажи, правила и игровой прототип.",C["cyan"])
-card(s,4.76,2.72,3.82,2.55,"СВОЯ ИСТОРИЯ","Герои, сюжет, кадры и короткий мультфильм.",C["violet"])
-card(s,8.8,2.72,3.82,2.55,"СВОЙ САЙТ","Страница проекта, портфолио или идея сервиса.",C["pink"])
+visual_card(s,.72,2.72,3.82,2.55,"СВОЯ ИГРА","Мир, персонажи и правила.",C["cyan"],"GAME")
+visual_card(s,4.76,2.72,3.82,2.55,"СВОЯ ИСТОРИЯ","Герои, сюжет и мультфильм.",C["violet"],"FILM")
+visual_card(s,8.8,2.72,3.82,2.55,"СВОЙ САЙТ","Страница проекта или портфолио.",C["pink"],"WEB")
 center(s,"ТВОЁ ВООБРАЖЕНИЕ — ГЛАВНЫЙ ИНСТРУМЕНТ",1.1,5.75,11.1,.45,19,C["lime"]); footer(s,2)
 
 # 3
@@ -116,8 +123,9 @@ items=[
 ("ИИ-АССИСТЕНТЫ","Чат-боты и полезные помощники",C["lime"]),
 ("КОМПЬЮТЕРНОЕ ЗРЕНИЕ","Эксперименты с объектами и жестами",C["gold"]),
 ("КРЕАТИВ","Изображения и презентации",C["cyan"])]
+marks=["GAME","FILM","WEB","BOT","CV","ART"]
 for i,(a,b,c) in enumerate(items):
-    card(s,.72+(i%3)*4.04,2.55+(i//3)*1.72,3.8,1.48,a,b,c)
+    visual_card(s,.72+(i%3)*4.04,2.55+(i//3)*1.72,3.8,1.48,a,b,c,marks[i])
 footer(s,5)
 
 # 6
