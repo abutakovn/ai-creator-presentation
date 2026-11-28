@@ -2,16 +2,17 @@ from pptx import Presentation
 from pptx.util import Inches, Pt
 from pptx.dml.color import RGBColor
 from pptx.enum.shapes import MSO_SHAPE
-from pptx.enum.text import PP_ALIGN, MSO_ANCHOR
+from pptx.enum.text import PP_ALIGN, MSO_ANCHOR, MSO_AUTO_SIZE
+from io import BytesIO
 
 prs = Presentation()
 prs.slide_width, prs.slide_height = Inches(13.333), Inches(7.5)
 
 C = {
-    "bg":"FFFFFF", "panel":"F4F8FC", "panel2":"EAF5FC",
-    "white":"17243A", "muted":"40516A", "cyan":"269DD5",
-    "violet":"7B62C8", "pink":"EB6AAE", "lime":"39A6A0",
-    "gold":"F2C744", "line":"DCE7F0"
+    "bg":"FCE5E5", "panel":"FFFFFF", "panel2":"A7D8EA",
+    "white":"101014", "muted":"394454", "cyan":"8FD0E8",
+    "violet":"8B78CF", "pink":"EFA0B2", "lime":"55B7A8",
+    "gold":"F5D34F", "line":"E9BFC4"
 }
 def rgb(v): return RGBColor.from_string(v)
 def shape(s,x,y,w,h,color,kind=MSO_SHAPE.ROUNDED_RECTANGLE,trans=0):
@@ -20,12 +21,12 @@ def shape(s,x,y,w,h,color,kind=MSO_SHAPE.ROUNDED_RECTANGLE,trans=0):
     a.line.fill.background()
     return a
 def txt(s,t,x,y,w,h,size=18,color=None,bold=False,align=PP_ALIGN.LEFT,
-        valign=MSO_ANCHOR.TOP,font="Aptos Display"):
+        valign=MSO_ANCHOR.TOP,font="Arial"):
     b=s.shapes.add_textbox(Inches(x), Inches(y), Inches(w), Inches(h))
     f=b.text_frame; f.clear(); f.word_wrap=True
     f.margin_left=Inches(.04); f.margin_right=Inches(.04)
     f.margin_top=Inches(.025); f.margin_bottom=Inches(.02)
-    f.vertical_anchor=valign
+    f.vertical_anchor=valign; f.auto_size=MSO_AUTO_SIZE.TEXT_TO_FIT_SHAPE
     p=f.paragraphs[0]; p.alignment=align
     p.space_after=Pt(0)
     r=p.add_run(); r.text=t; r.font.name=font; r.font.size=Pt(size)
@@ -65,9 +66,32 @@ def visual_card(s,x,y,w,h,title,body,accent,mark):
     shape(s,x,y,w,h,C["panel"])
     shape(s,x,y,.075,h,accent)
     shape(s,x+.22,y+.28,.88,.88,accent,MSO_SHAPE.OVAL)
-    center(s,mark,x+.25,y+.31,.82,.82,13,"FFFFFF")
+    center(s,mark,x+.25,y+.31,.82,.82,12,"101014")
     txt(s,title,x+1.28,y+.24,w-1.48,.46,15,C["white"],True)
     txt(s,body,x+1.28,y+.76,w-1.48,h-.90,12,C["muted"],True)
+def svg_picture(s, svg, x, y, w, h):
+    s.shapes.add_picture(BytesIO(svg.encode("utf-8")), Inches(x), Inches(y), Inches(w), Inches(h))
+
+def illustration_svg(kind, accent):
+    common = '<svg xmlns="http://www.w3.org/2000/svg" width="640" height="420" viewBox="0 0 640 420"><rect width="640" height="420" rx="34" fill="#FFFFFF"/><circle cx="530" cy="78" r="48" fill="#F5D34F" opacity=".8"/>'
+    end = '</svg>'
+    art = {
+      "game": '<rect x="80" y="80" width="480" height="270" rx="28" fill="#EAF7FC"/><path d="M80 270 Q180 190 270 270 T560 250 V350 H80Z" fill="#8FD0E8"/><rect x="230" y="130" width="170" height="145" rx="28" fill="#8B78CF"/><circle cx="278" cy="185" r="15" fill="white"/><circle cx="352" cy="185" r="15" fill="white"/><path d="M285 230 Q315 255 345 230" stroke="white" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M130 120 l18 0 m-9 -9 l0 18" stroke="#EFA0B2" stroke-width="10" stroke-linecap="round"/>',
+      "film": '<rect x="80" y="70" width="480" height="280" rx="28" fill="#FFF4F7"/><rect x="125" y="110" width="390" height="220" rx="18" fill="#EFA0B2"/><path d="M125 270 Q220 170 300 250 T515 230 V330 H125Z" fill="#8FD0E8"/><circle cx="300" cy="185" r="42" fill="#F5D34F"/><path d="M290 165 L325 185 L290 205Z" fill="#101014"/><rect x="155" y="125" width="22" height="22" rx="5" fill="white"/><rect x="188" y="125" width="22" height="22" rx="5" fill="white"/>',
+      "web": '<rect x="85" y="65" width="470" height="290" rx="26" fill="#EAF7FC"/><rect x="85" y="65" width="470" height="55" rx="26" fill="#8FD0E8"/><circle cx="120" cy="92" r="9" fill="#EFA0B2"/><circle cx="150" cy="92" r="9" fill="#F5D34F"/><circle cx="180" cy="92" r="9" fill="#55B7A8"/><rect x="125" y="155" width="175" height="155" rx="18" fill="#8B78CF"/><rect x="330" y="160" width="170" height="24" rx="12" fill="#EFA0B2"/><rect x="330" y="205" width="140" height="17" rx="8" fill="#8FD0E8"/><rect x="330" y="240" width="155" height="17" rx="8" fill="#8FD0E8"/><rect x="330" y="280" width="105" height="28" rx="14" fill="#55B7A8"/>',
+      "bot": '<rect x="90" y="75" width="460" height="270" rx="28" fill="#F2EEFF"/><rect x="205" y="115" width="230" height="190" rx="42" fill="#8B78CF"/><circle cx="270" cy="190" r="18" fill="white"/><circle cx="370" cy="190" r="18" fill="white"/><path d="M275 245 Q320 280 365 245" stroke="white" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M320 115 V82" stroke="#101014" stroke-width="10"/><circle cx="320" cy="72" r="16" fill="#F5D34F"/><rect x="105" y="140" width="90" height="54" rx="18" fill="#8FD0E8"/><rect x="440" y="230" width="90" height="54" rx="18" fill="#EFA0B2"/>',
+      "cv": '<rect x="80" y="70" width="480" height="280" rx="28" fill="#EAF7FC"/><rect x="155" y="110" width="330" height="210" rx="22" fill="#8FD0E8"/><circle cx="320" cy="205" r="65" fill="#F5D34F"/><circle cx="295" cy="190" r="10" fill="#101014"/><circle cx="345" cy="190" r="10" fill="#101014"/><path d="M290 230 Q320 255 350 230" stroke="#101014" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M135 95 h70 v45 h-70 M435 95 h70 v45 h-70 M135 285 h70 v45 h-70 M435 285 h70 v45 h-70" stroke="#EFA0B2" stroke-width="9" fill="none"/>',
+      "art": '<rect x="80" y="70" width="480" height="280" rx="28" fill="#FFF8E2"/><circle cx="250" cy="205" r="95" fill="#EFA0B2"/><circle cx="390" cy="190" r="78" fill="#8FD0E8"/><path d="M150 300 Q280 210 470 300" stroke="#8B78CF" stroke-width="28" fill="none" stroke-linecap="round"/><path d="M200 115 l20 -35 l20 35Z" fill="#F5D34F"/><circle cx="450" cy="110" r="22" fill="#55B7A8"/>'
+    }
+    return common + art[kind] + end
+
+def illustration_card(s, x, y, w, h, title, body, accent, kind):
+    shape(s,x,y,w,h,C["panel"])
+    svg_picture(s, illustration_svg(kind, accent), x+.12, y+.12, w-.24, h*.57)
+    shape(s,x+.12,y+h*.72,.07,.52,accent)
+    txt(s,title,x+.30,y+h*.70,w-.52,.35,15,C["white"],True)
+    txt(s,body,x+.30,y+h*.82,w-.52,h*.16,11,C["muted"],True)
+
 def dots(s,x,y,colors):
     for i,c in enumerate(colors): shape(s,x+i*.25,y,.12,.12,c)
 
@@ -95,9 +119,9 @@ dots(s,9.05,6.05,[C["cyan"],C["violet"],C["pink"],C["lime"]]); footer(s,1)
 
 # 2
 s=base("ПРЕДСТАВЬ","А что, если ты сможешь создавать целые миры?","Не только смотреть на чужие проекты — а самому стать автором.")
-visual_card(s,.72,2.72,3.82,2.55,"СВОЯ ИГРА","Мир, персонажи и правила.",C["cyan"],"GAME")
-visual_card(s,4.76,2.72,3.82,2.55,"СВОЯ ИСТОРИЯ","Герои, сюжет и мультфильм.",C["violet"],"FILM")
-visual_card(s,8.8,2.72,3.82,2.55,"СВОЙ САЙТ","Страница проекта или портфолио.",C["pink"],"WEB")
+illustration_card(s,.72,2.62,3.82,3.05,"СВОЯ ИГРА","Мир, персонажи и правила.",C["cyan"],"game")
+illustration_card(s,4.76,2.62,3.82,3.05,"СВОЙ МУЛЬТФИЛЬМ","Герои, сюжет и кадры.",C["violet"],"film")
+illustration_card(s,8.8,2.62,3.82,3.05,"СВОЙ САЙТ","Страница проекта или портфолио.",C["pink"],"web")
 center(s,"ТВОЁ ВООБРАЖЕНИЕ — ГЛАВНЫЙ ИНСТРУМЕНТ",1.1,5.75,11.1,.45,19,C["lime"]); footer(s,2)
 
 # 3
@@ -124,8 +148,9 @@ items=[
 ("КОМПЬЮТЕРНОЕ ЗРЕНИЕ","Эксперименты с объектами и жестами",C["gold"]),
 ("КРЕАТИВ","Изображения и презентации",C["cyan"])]
 marks=["GAME","FILM","WEB","BOT","CV","ART"]
+kinds=["game","film","web","bot","cv","art"]
 for i,(a,b,c) in enumerate(items):
-    visual_card(s,.72+(i%3)*4.04,2.55+(i//3)*1.72,3.8,1.48,a,b,c,marks[i])
+    illustration_card(s,.72+(i%3)*4.04,2.48+(i//3)*2.08,3.8,1.92,a,b,c,kinds[i])
 footer(s,5)
 
 # 6
@@ -264,7 +289,7 @@ center(s,"QR",10.95,5.7,.9,.22,10,C["muted"])
 txt(s,"AI CREATOR",.88,6.35,3.4,.35,16,C["white"],True)
 footer(s,18)
 
-out="AI_CREATOR_Презентация_Розово-голубая.pptx"
+out="AI_CREATOR_Презентация_Пастельная_с_инфографикой.pptx"
 prs.save(out)
 print(f"Создан файл: {out}")
 print(f"Слайдов: {len(prs.slides)}")
