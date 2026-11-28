@@ -92,6 +92,27 @@ def illustration_card(s, x, y, w, h, title, body, accent, kind):
     txt(s,title,x+.30,y+h*.70,w-.52,.35,15,C["white"],True)
     txt(s,body,x+.30,y+h*.82,w-.52,h*.16,11,C["muted"],True)
 
+def roadmap_cards(s, items):
+    # A winding route: three stops forward, turn, then three stops back.
+    top_y, bottom_y = 2.72, 4.78
+    xs = [.72, 4.76, 8.80]
+    # Road is drawn first, so the project stops sit on top of it.
+    road = "D4B6BE"
+    shape(s,.98,4.43,10.95,.13,road,MSO_SHAPE.ROUNDED_RECTANGLE)
+    shape(s,11.80,3.30,.13,1.25,road,MSO_SHAPE.ROUNDED_RECTANGLE)
+    shape(s,.98,6.48,10.95,.13,road,MSO_SHAPE.ROUNDED_RECTANGLE)
+    for xx in [2.60,6.64,10.68]:
+        shape(s,xx,4.34,.15,.30,"FFFFFF",MSO_SHAPE.OVAL)
+        shape(s,xx,6.39,.15,.30,"FFFFFF",MSO_SHAPE.OVAL)
+    # Small colored stop markers make the route readable even on a projector.
+    for i,(n,t,b,col) in enumerate(items):
+        row = 0 if i < 3 else 1
+        col_idx = i if i < 3 else 5-i
+        x = xs[col_idx]
+        y = top_y if row == 0 else bottom_y
+        card(s,x,y,3.8,1.48,t,b,col,n)
+        shape(s,x+.20,y+.18,.14,.14,col,MSO_SHAPE.OVAL)
+
 def dots(s,x,y,colors):
     for i,c in enumerate(colors): shape(s,x+i*.25,y,.12,.12,c)
 
@@ -150,7 +171,7 @@ items=[
 marks=["GAME","FILM","WEB","BOT","CV","ART"]
 kinds=["game","film","web","bot","cv","art"]
 for i,(a,b,c) in enumerate(items):
-    illustration_card(s,.72+(i%3)*4.04,2.48+(i//3)*2.08,3.8,1.92,a,b,c,kinds[i])
+    illustration_card(s,.72+(i%3)*4.04,2.72+(i//3)*2.02,3.8,1.82,a,b,c,kinds[i])
 footer(s,5)
 
 # 6
@@ -193,8 +214,7 @@ jun=[
 ("04","Оживляем героев","Создаём простую анимацию и сцены",C["lime"]),
 ("05","Свой мультфильм","Собираем короткую историю из кадров",C["gold"]),
 ("06","Дизайн игры","Мир, герой, цель и правила",C["cyan"])]
-for i,(n,t,b,c) in enumerate(jun):
-    card(s,.72+(i%3)*4.04,2.48+(i//3)*1.78,3.8,1.55,t,b,c,n)
+roadmap_cards(s,jun)
 footer(s,10)
 
 # 11 Junior roadmap 2
@@ -236,8 +256,7 @@ pro=[
 ("04","Геймдизайн","Механики, аудитория и логика игры",C["lime"]),
 ("05","Игровой прототип","Создаём и тестируем первую версию игры",C["gold"]),
 ("06","Компьютерное зрение","Эксперименты с объектами и жестами",C["cyan"])]
-for i,(n,t,b,c) in enumerate(pro):
-    card(s,.72+(i%3)*4.04,2.48+(i//3)*1.78,3.8,1.55,t,b,c,n)
+roadmap_cards(s,pro)
 footer(s,14)
 
 # 15 Pro roadmap 2
