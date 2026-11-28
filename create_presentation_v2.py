@@ -86,8 +86,50 @@ def illustration_svg(kind, accent):
     return common + art[kind] + end
 
 def illustration_card(s, x, y, w, h, title, body, accent, kind):
+    # Native PowerPoint vector illustration: no SVG converter or extra packages required.
     shape(s,x,y,w,h,C["panel"])
-    svg_picture(s, illustration_svg(kind, accent), x+.12, y+.12, w-.24, h*.57)
+    art_x, art_y = x+.12, y+.12
+    art_w, art_h = w-.24, h*.57
+    bg = {"game":"EAF7FC","film":"FFF4F7","web":"EAF7FC",
+          "bot":"F2EEFF","cv":"EAF7FC","art":"FFF8E2"}.get(kind,"EAF7FC")
+    shape(s,art_x,art_y,art_w,art_h,bg)
+    cx, cy = art_x+art_w/2, art_y+art_h/2
+    unit = min(art_w,art_h)
+    if kind == "game":
+        shape(s,cx-unit*.34,cy-unit*.19,unit*.68,unit*.38,accent)
+        shape(s,cx-unit*.25,cy-unit*.08,unit*.12,unit*.12,"FFFFFF",MSO_SHAPE.OVAL)
+        shape(s,cx+unit*.13,cy-unit*.08,unit*.12,unit*.12,"FFFFFF",MSO_SHAPE.OVAL)
+        shape(s,cx-unit*.05,cy+unit*.03,unit*.10,unit*.10,C["gold"],MSO_SHAPE.OVAL)
+    elif kind == "film":
+        shape(s,cx-unit*.36,cy-unit*.27,unit*.72,unit*.54,C["pink"])
+        shape(s,cx-unit*.25,cy-unit*.18,unit*.50,unit*.36,"FFFFFF")
+        shape(s,cx-unit*.06,cy-unit*.10,unit*.20,unit*.20,C["gold"],MSO_SHAPE.ISOSCELES_TRIANGLE)
+    elif kind == "web":
+        shape(s,cx-unit*.38,cy-unit*.27,unit*.76,unit*.54,"FFFFFF")
+        shape(s,cx-unit*.38,cy-unit*.27,unit*.76,unit*.14,accent)
+        for j,col in enumerate([C["pink"],C["gold"],C["lime"]]):
+            shape(s,cx-unit*.31+j*unit*.10,cy-unit*.23,unit*.055,unit*.055,col,MSO_SHAPE.OVAL)
+        shape(s,cx-unit*.27,cy-unit*.04,unit*.23,unit*.24,C["violet"])
+        shape(s,cx+unit*.03,cy-unit*.02,unit*.25,unit*.06,C["pink"])
+        shape(s,cx+unit*.03,cy+unit*.08,unit*.22,unit*.05,C["cyan"])
+    elif kind == "bot":
+        shape(s,cx-unit*.25,cy-unit*.28,unit*.50,unit*.55,accent)
+        shape(s,cx-unit*.15,cy-unit*.12,unit*.09,unit*.09,"FFFFFF",MSO_SHAPE.OVAL)
+        shape(s,cx+unit*.06,cy-unit*.12,unit*.09,unit*.09,"FFFFFF",MSO_SHAPE.OVAL)
+        shape(s,cx-unit*.09,cy+unit*.12,unit*.18,unit*.045,C["gold"],MSO_SHAPE.ROUNDED_RECTANGLE)
+        shape(s,cx-unit*.025,cy-unit*.39,unit*.05,unit*.12,C["muted"])
+        shape(s,cx-unit*.08,cy-unit*.45,unit*.16,unit*.10,C["gold"],MSO_SHAPE.OVAL)
+    elif kind == "cv":
+        shape(s,cx-unit*.34,cy-unit*.27,unit*.68,unit*.54,C["cyan"])
+        shape(s,cx-unit*.18,cy-unit*.19,unit*.36,unit*.36,C["gold"],MSO_SHAPE.OVAL)
+        shape(s,cx-unit*.12,cy-unit*.09,unit*.055,unit*.055,C["white"],MSO_SHAPE.OVAL)
+        shape(s,cx+unit*.07,cy-unit*.09,unit*.055,unit*.055,C["white"],MSO_SHAPE.OVAL)
+        shape(s,cx-unit*.09,cy+unit*.08,unit*.18,unit*.035,C["violet"])
+    else:
+        shape(s,cx-unit*.28,cy-unit*.24,unit*.40,unit*.40,C["pink"],MSO_SHAPE.OVAL)
+        shape(s,cx-unit*.02,cy-unit*.19,unit*.36,unit*.36,C["cyan"],MSO_SHAPE.OVAL)
+        shape(s,cx-unit*.16,cy+unit*.10,unit*.38,unit*.12,C["violet"],MSO_SHAPE.ROUNDED_RECTANGLE)
+        shape(s,cx+unit*.20,cy-unit*.28,unit*.13,unit*.13,C["gold"],MSO_SHAPE.OVAL)
     shape(s,x+.12,y+h*.72,.07,.52,accent)
     txt(s,title,x+.30,y+h*.70,w-.52,.35,15,C["white"],True)
     txt(s,body,x+.30,y+h*.82,w-.52,h*.16,11,C["muted"],True)
