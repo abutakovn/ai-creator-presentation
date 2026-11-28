@@ -57,7 +57,10 @@ def card(s,x,y,w,h,title,body,accent=None,tag=None):
     yy=y+.23
     if tag:
         pill(s,tag,x+.22,yy,min(.75,max(.48,len(tag)*.09)),accent); yy+=.48
-    txt(s,title,x+.23,yy,w-.43,.50,18,C["white"],True)
+    # compact visual marker: colorful mini illustration badge
+    shape(s,x+w-.72,y+.18,.48,.48,accent,MSO_SHAPE.OVAL)
+    shape(s,x+w-.59,y+.31,.22,.22,"FFFFFF",MSO_SHAPE.OVAL)
+    txt(s,title,x+.23,yy,w-.95,.50,18,C["white"],True)
     txt(s,body,x+.24,yy+.53,w-.46,h-(yy-y)-.60,14,C["muted"],True)
 def center(s,t,x,y,w,h,size,color,bold=True):
     txt(s,t,x,y,w,h,size,color,bold,PP_ALIGN.CENTER,MSO_ANCHOR.MIDDLE)
